@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sistema Académico | ESPOCH</title>
-
     <style>
         :root {
             --red: #9f1d35;
@@ -19,393 +18,133 @@
             --orange-bg: #fff3df;
             --shadow: 0 14px 40px rgba(28, 35, 55, .08);
         }
-
-        * {
-            box-sizing: border-box;
-        }
-
+        * { box-sizing: border-box; }
         body {
-            margin: 0;
-            background: var(--bg);
-            color: var(--ink);
+            margin: 0; background: var(--bg); color: var(--ink);
             font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
         }
-
         header {
             background: linear-gradient(120deg, var(--red-dark), var(--red));
-            color: white;
-            padding: 30px 22px 58px;
+            color: white; padding: 30px 22px 58px;
         }
-
-        .header-inner, main {
-            max-width: 1100px;
-            margin: auto;
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-        }
-
+        .header-inner, main { max-width: 1100px; margin: auto; }
+        .brand { display: flex; align-items: center; gap: 14px; }
         .brand-mark {
-            width: 48px;
-            height: 48px;
-            display: grid;
-            place-items: center;
-            border: 1px solid rgba(255,255,255,.45);
-            border-radius: 14px;
-            font-weight: 900;
-            letter-spacing: -1px;
-            font-size: 18px;
+            width: 48px; height: 48px; display: grid; place-items: center;
+            border: 1px solid rgba(255,255,255,.45); border-radius: 14px;
+            font-weight: 900; letter-spacing: -1px; font-size: 18px;
         }
-
-        h1 {
-            margin: 0;
-            font-size: clamp(23px, 4vw, 34px);
-            letter-spacing: -.7px;
-        }
-
-        .subtitle {
-            margin: 7px 0 0;
-            color: rgba(255,255,255,.82);
-            font-size: 14px;
-        }
-
-        main {
-            padding: 0 22px 45px;
-            margin-top: -30px;
-        }
-
+        h1 { margin: 0; font-size: clamp(23px, 4vw, 34px); letter-spacing: -.7px; }
+        .subtitle { margin: 7px 0 0; color: rgba(255,255,255,.82); font-size: 14px; }
+        main { padding: 0 22px 45px; margin-top: -30px; }
         .summary {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 14px;
-            margin-bottom: 18px;
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 18px;
         }
-
         .stat, .panel {
-            background: white;
-            border: 1px solid var(--line);
-            border-radius: 18px;
+            background: white; border: 1px solid var(--line); border-radius: 18px;
             box-shadow: var(--shadow);
         }
-
-        .stat {
-            padding: 19px 21px;
-        }
-
-        .stat-label {
-            color: var(--muted);
-            font-size: 13px;
-            font-weight: 650;
-        }
-
-        .stat-number {
-            font-size: 30px;
-            font-weight: 800;
-            margin-top: 4px;
-        }
-
-        .stat.approved .stat-number {
-            color: var(--green);
-        }
-
-        .stat.failed .stat-number {
-            color: var(--red);
-        }
-
-        .panel {
-            padding: 24px;
-            margin-top: 18px;
-        }
-
-        .panel-heading {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            gap: 12px;
-            margin-bottom: 20px;
-        }
-
-        h2 {
-            margin: 0;
-            font-size: 19px;
-        }
-
-        .hint {
-            color: var(--muted);
-            font-size: 13px;
-            margin: 6px 0 0;
-            line-height: 1.5;
-        }
-
-        .form-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 16px;
-        }
-
-        .field {
-            display: flex;
-            flex-direction: column;
-            gap: 7px;
-        }
-
-        label {
-            font-size: 13px;
-            font-weight: 700;
-            color: #454c5d;
-        }
-
+        .stat { padding: 19px 21px; }
+        .stat-label { color: var(--muted); font-size: 13px; font-weight: 650; }
+        .stat-number { font-size: 30px; font-weight: 800; margin-top: 4px; }
+        .stat.approved .stat-number { color: var(--green); }
+        .stat.failed .stat-number { color: var(--red); }
+        .panel { padding: 24px; margin-top: 18px; }
+        .panel-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 20px; }
+        h2 { margin: 0; font-size: 19px; }
+        .hint { color: var(--muted); font-size: 13px; margin: 6px 0 0; line-height: 1.5; }
+        .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+        .field { display: flex; flex-direction: column; gap: 7px; }
+        label { font-size: 13px; font-weight: 700; color: #454c5d; }
         input {
-            width: 100%;
-            border: 1px solid #dfe2e9;
-            border-radius: 10px;
-            padding: 12px 13px;
-            font: inherit;
-            color: var(--ink);
-            background: #fff;
-            outline: none;
-            transition: border .15s, box-shadow .15s;
+            width: 100%; border: 1px solid #dfe2e9; border-radius: 10px;
+            padding: 12px 13px; font: inherit; color: var(--ink); background: #fff;
+            outline: none; transition: border .15s, box-shadow .15s;
         }
-
-        input:focus {
-            border-color: var(--red);
-            box-shadow: 0 0 0 3px rgba(159,29,53,.10);
-        }
-
-        input::placeholder {
-            color: #a2a7b2;
-        }
-
-        .full {
-            grid-column: 1 / -1;
-        }
-
-        .form-actions {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-            margin-top: 19px;
-        }
-
+        input:focus { border-color: var(--red); box-shadow: 0 0 0 3px rgba(159,29,53,.10); }
+        input::placeholder { color: #a2a7b2; }
+        .full { grid-column: 1 / -1; }
+        .form-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 19px; }
         button {
-            border: 0;
-            border-radius: 10px;
-            padding: 12px 18px;
-            font: inherit;
-            font-weight: 750;
-            cursor: pointer;
-            transition: transform .15s, background .15s;
+            border: 0; border-radius: 10px; padding: 12px 18px; font: inherit;
+            font-weight: 750; cursor: pointer; transition: transform .15s, background .15s;
         }
-
-        button:hover {
-            transform: translateY(-1px);
-        }
-
-        .primary {
-            background: var(--red);
-            color: white;
-        }
-
-        .primary:hover {
-            background: var(--red-dark);
-        }
-
-        .messages {
-            margin: 0 0 14px;
-        }
-
-        .message {
-            padding: 12px 14px;
-            border-radius: 10px;
-            font-size: 14px;
-            margin-bottom: 8px;
-        }
-
-        .success {
-            color: var(--green);
-            background: var(--green-bg);
-        }
-
-        .error {
-            color: #a32335;
-            background: #fff0f1;
-        }
-
-        .info {
-            color: #365d91;
-            background: #edf4ff;
-        }
-
-        .table-wrap {
-            overflow-x: auto;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            min-width: 780px;
-        }
-
-        th, td {
-            text-align: left;
-            padding: 13px 12px;
-            border-bottom: 1px solid var(--line);
-            font-size: 13px;
-        }
-
-        th {
-            color: var(--muted);
-            font-size: 11px;
-            text-transform: uppercase;
-            letter-spacing: .55px;
-            background: #fafbfc;
-        }
-
-        td {
-            vertical-align: middle;
-        }
-
-        .student {
-            font-weight: 750;
-        }
-
-        .result {
-            display: inline-block;
-            padding: 6px 9px;
-            border-radius: 20px;
-            font-size: 11px;
-            line-height: 1.35;
-            font-weight: 750;
-            max-width: 260px;
-        }
-
-        .result.aprobado {
-            color: var(--green);
-            background: var(--green-bg);
-        }
-
-        .result.reprobado {
-            color: #a32335;
-            background: #fff0f1;
-        }
-
-        .empty {
-            text-align: center;
-            color: var(--muted);
-            padding: 34px 12px;
-        }
-
-        footer {
-            text-align: center;
-            color: var(--muted);
-            font-size: 12px;
-            padding: 0 15px 28px;
-        }
-
+        button:hover { transform: translateY(-1px); }
+        .primary { background: var(--red); color: white; }
+        .primary:hover { background: var(--red-dark); }
+        .secondary { background: #f0f1f5; color: #4b5262; }
+        .danger { background: #fff0f1; color: var(--red); }
+        .messages { margin: 0 0 14px; }
+        .message { padding: 12px 14px; border-radius: 10px; font-size: 14px; margin-bottom: 8px; }
+        .success { color: var(--green); background: var(--green-bg); }
+        .error { color: #a32335; background: #fff0f1; }
+        .info { color: #365d91; background: #edf4ff; }
+        .table-wrap { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; min-width: 780px; }
+        th, td { text-align: left; padding: 13px 12px; border-bottom: 1px solid var(--line); font-size: 13px; }
+        th { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .55px; background: #fafbfc; }
+        td { vertical-align: middle; }
+        .student { font-weight: 750; }
+        .result { display: inline-block; padding: 6px 9px; border-radius: 20px; font-size: 11px; line-height: 1.35; font-weight: 750; max-width: 260px; }
+        .result.aprobado { color: var(--green); background: var(--green-bg); }
+        .result.reprobado { color: #a32335; background: #fff0f1; }
+        .empty { text-align: center; color: var(--muted); padding: 34px 12px; }
+        footer { text-align: center; color: var(--muted); font-size: 12px; padding: 0 15px 28px; }
         @media (max-width: 650px) {
-            header {
-                padding: 24px 17px 52px;
-            }
-
-            main {
-                padding: 0 14px 32px;
-            }
-
-            .summary {
-                gap: 8px;
-            }
-
-            .stat {
-                padding: 14px 12px;
-                border-radius: 13px;
-            }
-
-            .stat-number {
-                font-size: 25px;
-            }
-
-            .stat-label {
-                font-size: 11px;
-            }
-
-            .panel {
-                padding: 18px 15px;
-                border-radius: 14px;
-            }
-
-            .form-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .full {
-                grid-column: auto;
-            }
-
-            .panel-heading {
-                display: block;
-            }
+            header { padding: 24px 17px 52px; }
+            main { padding: 0 14px 32px; }
+            .summary { gap: 8px; }
+            .stat { padding: 14px 12px; border-radius: 13px; }
+            .stat-number { font-size: 25px; }
+            .stat-label { font-size: 11px; }
+            .panel { padding: 18px 15px; border-radius: 14px; }
+            .form-grid { grid-template-columns: 1fr; }
+            .full { grid-column: auto; }
+            .panel-heading { display: block; }
         }
     </style>
 </head>
-
 <body>
-
 <header>
     <div class="header-inner">
         <div class="brand">
             <div class="brand-mark">ES</div>
             <div>
                 <h1>Sistema Académico</h1>
-                <p class="subtitle">
-                    Registro y evaluación de estudiantes · ESPOCH
-                </p>
+                <p class="subtitle">Registro y evaluación de estudiantes · ESPOCH</p>
             </div>
         </div>
     </div>
 </header>
 
 <main>
-
     <section class="summary" aria-label="Resumen de estudiantes">
-
         <div class="stat">
             <div class="stat-label">Total de estudiantes</div>
             <div class="stat-number">{{ total }}</div>
         </div>
-
         <div class="stat approved">
             <div class="stat-label">Aprobados</div>
             <div class="stat-number">{{ aprobados }}</div>
         </div>
-
         <div class="stat failed">
             <div class="stat-label">Reprobados</div>
             <div class="stat-number">{{ reprobados }}</div>
         </div>
-
     </section>
 
     <section class="panel">
-
         <div class="panel-heading">
             <div>
                 <h2>Agregar estudiante</h2>
-                <p class="hint">
-                    Completa los datos. Si el promedio está entre 4 y menos de 7,
-                    también tendrás que ingresar la nota de recuperación.
-                </p>
+                <p class="hint">Completa los datos. Si el promedio está entre 4 y menos de 7, también tendrás que ingresar la nota de recuperación.</p>
             </div>
         </div>
 
         <div class="messages">
             {% with messages = get_flashed_messages(with_categories=true) %}
                 {% for category, message in messages %}
-                    <div class="message {{ category }}">
-                        {{ message }}
-                    </div>
+                    <div class="message {{ category }}">{{ message }}</div>
                 {% endfor %}
             {% endwith %}
         </div>
@@ -441,21 +180,22 @@
     </section>
 
     <section class="panel">
-
         <div class="panel-heading">
             <div>
                 <h2>Resultados de estudiantes</h2>
-                <p class="hint">
-                    Aquí aparecerán todos los estudiantes registrados.
-                </p>
+                <p class="hint">Aquí aparecerán todos los estudiantes agregados durante esta sesión.</p>
             </div>
+            {% if estudiantes %}
+            <form method="POST" action="{{ url_for('index') }}" onsubmit="return confirm('¿Seguro que deseas borrar todos los registros?');">
+                <input type="hidden" name="accion" value="limpiar">
+                <button class="secondary" type="submit">Limpiar tabla</button>
+            </form>
+            {% endif %}
         </div>
 
         {% if estudiantes %}
-
         <div class="table-wrap">
             <table>
-
                 <thead>
                     <tr>
                         <th>Estudiante</th>
@@ -467,77 +207,27 @@
                         <th>Resultado</th>
                     </tr>
                 </thead>
-
                 <tbody>
-
                     {% for e in estudiantes %}
-
                     <tr>
-                        <td class="student">
-                            {{ e[1] }} {{ e[2] }}
-                        </td>
-
-                        <td>
-                            {{ "%.2f"|format(e[3]) }}
-                        </td>
-
-                        <td>
-                            {{ "%.2f"|format(e[4]) }}
-                        </td>
-
-                        <td>
-                            {{ "%.2f"|format(e[5]) }}%
-                        </td>
-
-                        <td>
-                            {% if e[6] is not none %}
-                                {{ "%.2f"|format(e[6]) }}
-                            {% else %}
-                                —
-                            {% endif %}
-                        </td>
-
-                        <td>
-                            {% if e[7] is not none %}
-                                {{ "%.2f"|format(e[7]) }}
-                            {% else %}
-                                —
-                            {% endif %}
-                        </td>
-
-                        <td>
-                            <span class="result {{ e[8]|lower }}">
-                                {{ e[8] }}
-                            </span>
-                            <div class="hint">
-                                {{ e[9] }}
-                            </div>
-                        </td>
+                        <td class="student">{{ e.nombre }}</td>
+                        <td>{{ "%.2f"|format(e.nota_medio) }}</td>
+                        <td>{{ "%.2f"|format(e.nota_fin) }}</td>
+                        <td>{{ "%.2f"|format(e.asistencia) }}%</td>
+                        <td>{% if e.promedio is not none %}{{ "%.2f"|format(e.promedio) }}{% else %}—{% endif %}</td>
+                        <td>{% if e.nota_recuperacion is not none %}{{ "%.2f"|format(e.nota_recuperacion) }}{% else %}—{% endif %}</td>
+                        <td><span class="result {{ e.estado }}">{{ e.resultado }}</span></td>
                     </tr>
-
                     {% endfor %}
-
                 </tbody>
-
             </table>
         </div>
-
         {% else %}
-
-            <div class="empty">
-                Todavía no hay estudiantes registrados.
-                Usa el formulario para agregar el primero.
-            </div>
-
+            <div class="empty">Todavía no hay estudiantes registrados. Usa el formulario para agregar el primero.</div>
         {% endif %}
-
     </section>
-
 </main>
 
-<footer>
-    Sistema Académico ESPOCH · Proyecto educativo
-</footer>
-
+<footer>Sistema Académico ESPOCH · Proyecto educativo</footer>
 </body>
 </html>
