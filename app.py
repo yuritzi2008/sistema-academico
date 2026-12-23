@@ -6,8 +6,8 @@ import libsql
 app = Flask(__name__)
 app.secret_key = os.environ.get("FLASK_SECRET_KEY", "cambia-esta-clave-en-produccion")
 
-DATABASE_URL = os.environ.get("TURSO_DATABASE_URL")
-AUTH_TOKEN = os.environ.get("TURSO_AUTH_TOKEN")
+DATABASE_URL = os.environ.get("libsql://sistema-academico-yuritzi2008.aws-us-east-1.turso.io")
+AUTH_TOKEN = os.environ.get("eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJhIjoicnciLCJpYXQiOjE3OTc5ODM1OTgsImlkIjoiMDFhMmEwMmItMDgwMS03NTIyLTkxMTMtMjYxY2RlZmU0MmE2Iiwia2lkIjoiMU16dWlDeGdvRHE1UVprczJtNE9oWXlZeHVnQ1ZfeHRtZndNNTVYUmhlTSIsInJpZCI6IjU0ZWM2NTc3LTg1MjctNDBjNC1hMTllLTkzYmYxOTk0MGJjYyJ9.xbbKvPh0Q2OHgXj1xLINXtJHy0Byz_G6gLfCf8w8DLek4vFUctUDVSk709HoOCDj5l2qbcNCimaecJuHmbfrBw")
 
 
 def get_connection():
