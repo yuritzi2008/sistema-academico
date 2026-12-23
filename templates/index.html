@@ -228,18 +228,33 @@
                     </tr>
                 </thead>
                 <tbody>
-                    {% for e in estudiantes %}
-                    <tr>
-                        <td class="student">{{ e.nombre }}</td>
-                        <td>{{ "%.2f"|format(e.nota_medio) }}</td>
-                        <td>{{ "%.2f"|format(e.nota_fin) }}</td>
-                        <td>{{ "%.2f"|format(e.asistencia) }}%</td>
-                        <td>{% if e.promedio is not none %}{{ "%.2f"|format(e.promedio) }}{% else %}—{% endif %}</td>
-                        <td>{% if e.nota_recuperacion is not none %}{{ "%.2f"|format(e.nota_recuperacion) }}{% else %}—{% endif %}</td>
-                        <td><span class="result {{ e.estado }}">{{ e.resultado }}</span></td>
-                    </tr>
-                    {% endfor %}
-                </tbody>
+    {% for e in estudiantes %}
+    <tr>
+        <td class="student">{{ e[1] }} {{ e[2] }}</td>
+        <td>{{ "%.2f"|format(e[3]) }}</td>
+        <td>{{ "%.2f"|format(e[4]) }}</td>
+        <td>{{ "%.2f"|format(e[5]) }}%</td>
+        <td>
+            {% if e[6] is not none %}
+                {{ "%.2f"|format(e[6]) }}
+            {% else %}
+                —
+            {% endif %}
+        </td>
+        <td>
+            {% if e[7] is not none %}
+                {{ "%.2f"|format(e[7]) }}
+            {% else %}
+                —
+            {% endif %}
+        </td>
+        <td>
+            <span class="result {{ e[8]|lower }}">{{ e[8] }}</span>
+            <div class="hint">{{ e[9] }}</div>
+        </td>
+    </tr>
+    {% endfor %}
+</tbody>
             </table>
         </div>
         {% else %}
