@@ -410,93 +410,34 @@
             {% endwith %}
         </div>
 
-        <form method="POST" action="{{ url_for('guardar_recuperacion') }}">
-
+        <form method="POST" action="{{ url_for('index') }}">
+            <input type="hidden" name="accion" value="agregar">
             <div class="form-grid">
-
-                <div class="field">
-                    <label for="nombres">Nombres</label>
-                    <input
-                        id="nombres"
-                        name="nombres"
-                        type="text"
-                        placeholder="Ej. Ana María"
-                        required>
+                <div class="field full">
+                    <label for="nombre">Nombre y apellido</label>
+                    <input id="nombre" name="nombre" type="text" placeholder="Ej. Ana López" required>
                 </div>
-
-                <div class="field">
-                    <label for="apellidos">Apellidos</label>
-                    <input
-                        id="apellidos"
-                        name="apellidos"
-                        type="text"
-                        placeholder="Ej. López Pérez"
-                        required>
-                </div>
-
                 <div class="field">
                     <label for="nota_medio">Nota de medio ciclo (0 a 10)</label>
-                    <input
-                        id="nota_medio"
-                        name="nota_medio"
-                        type="number"
-                        min="0"
-                        max="10"
-                        step="0.01"
-                        placeholder="Ej. 8"
-                        required>
+                    <input id="nota_medio" name="nota_medio" type="number" min="0" max="10" step="0.01" placeholder="Ej. 8" required>
                 </div>
-
                 <div class="field">
                     <label for="nota_fin">Nota de fin de ciclo (0 a 10)</label>
-                    <input
-                        id="nota_fin"
-                        name="nota_fin"
-                        type="number"
-                        min="0"
-                        max="10"
-                        step="0.01"
-                        placeholder="Ej. 8"
-                        required>
+                    <input id="nota_fin" name="nota_fin" type="number" min="0" max="10" step="0.01" placeholder="Ej. 8" required>
                 </div>
-
                 <div class="field">
                     <label for="asistencia">Asistencia (0 a 100)</label>
-                    <input
-                        id="asistencia"
-                        name="asistencia"
-                        type="number"
-                        min="0"
-                        max="100"
-                        step="0.01"
-                        placeholder="Ej. 90"
-                        required>
+                    <input id="asistencia" name="asistencia" type="number" min="0" max="100" step="0.01" placeholder="Ej. 90" required>
                 </div>
-
                 <div class="field">
-                    <label for="nota_recuperacion">
-                        Nota de recuperación
-                    </label>
-                    <input
-                        id="nota_recuperacion"
-                        name="nota_recuperacion"
-                        type="number"
-                        min="0"
-                        max="10"
-                        step="0.01"
-                        placeholder="Déjala vacía si no aplica">
+                    <label for="nota_recuperacion">Nota de recuperación (si corresponde)</label>
+                    <input id="nota_recuperacion" name="nota_recuperacion" type="number" min="0" max="10" step="0.01" placeholder="Déjala vacía si no aplica">
                 </div>
-
             </div>
-
             <div class="form-actions">
-                <button class="primary" type="submit">
-                    ＋ Guardar estudiante
-                </button>
+                <button class="primary" type="submit">＋ Agregar estudiante</button>
             </div>
-
         </form>
-
     </section>
 
     <section class="panel">
